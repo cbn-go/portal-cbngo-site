@@ -89,12 +89,26 @@
             <div x-show="mapExpanded" class="grid grid-cols-1 lg:grid-cols-12">
                 {{-- Container Leaflet dos 246 Municípios de Goiás --}}
                 <div class="lg:col-span-7 xl:col-span-8 p-4 sm:p-5 bg-[#FAF7F2] border-b lg:border-b-0 lg:border-r border-neutral-200/80">
-                    <div
-                        id="leaflet-mapa-goias"
-                        class="w-full h-[360px] sm:h-[440px] rounded-xl border border-neutral-200/90 shadow-inner z-0"
-                        role="region"
-                        aria-label="Mapa coroplético dos 246 municípios de Goiás"
-                    ></div>
+                    <div class="relative">
+                        <div
+                            id="leaflet-mapa-goias"
+                            class="w-full h-[360px] sm:h-[440px] rounded-xl border border-neutral-200/90 shadow-inner z-0"
+                            role="region"
+                            aria-label="Mapa coroplético dos 246 municípios de Goiás"
+                        ></div>
+
+                        {{-- Dica de zoom: aparece quando a rolagem comum passa sobre o mapa (Issue #48) --}}
+                        <div
+                            data-map-zoom-hint
+                            role="status"
+                            aria-live="polite"
+                            class="pointer-events-none absolute inset-0 z-[500] flex items-center justify-center rounded-xl bg-cbn-black/55 p-6 text-center opacity-0 motion-safe:transition-opacity motion-safe:duration-300"
+                        >
+                            <p class="max-w-xs font-brand-sans text-sm sm:text-base font-semibold text-white">
+                                Use a pinça do touchpad ou <kbd data-map-zoom-key class="mx-0.5 rounded border border-white/50 bg-white/10 px-1.5 py-0.5 font-brand-sans text-xs font-bold">Ctrl</kbd> + rolagem para ampliar o mapa
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 {{-- Painel Lateral de Municípios com Presença no Filtro Atual --}}
