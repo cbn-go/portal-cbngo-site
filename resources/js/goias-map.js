@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { enableSafariPinchZoom, filterWheelZoom } from './map-gestures';
 
 /**
  * Normaliza o nome do município para comparação resiliente (trim + lowercase).
@@ -57,12 +58,24 @@ export function initGoiasMunicipalMap() {
         zoom: 6,
         minZoom: 5,
         maxZoom: 11,
+        zoomSnap: 0.25,
         zoomControl: true,
         attributionControl: true,
-        scrollWheelZoom: false,
+        // Só a pinça e Ctrl/⌘ + roda chegam aqui; a rolagem comum é filtrada por filterWheelZoom (Issue #48).
+        scrollWheelZoom: true,
+        wheelPxPerZoomLevel: 60,
     });
 
     map.attributionControl.setPrefix('Malha Municipal IBGE · CBN-GO');
+
+    const isGestureActive = enableSafariPinchZoom(map, container);
+    filterWheelZoom(container, mapSection.querySelector('[data-map-zoom-hint]'), isGestureActive);
+
+    const syncZoomAttribute = () => {
+        container.dataset.zoom = String(map.getZoom());
+    };
+    map.on('zoomend', syncZoomAttribute);
+    syncZoomAttribute();
 
     const getFeatureStyle = (feature) => {
         const munName = feature?.properties?.name || '';

@@ -423,6 +423,22 @@ class ChurchDirectoryTest extends TestCase
     }
 
     /**
+     * Valida que o mapa traz a dica de zoom com pinça do touchpad, anunciada a leitores de tela (#48).
+     */
+    public function test_goias_map_renders_zoom_hint(): void
+    {
+        $this->withoutVite();
+
+        $response = $this->get(route('igrejas'));
+
+        $response->assertStatus(200);
+        $response->assertSee('data-map-zoom-hint', false);
+        $response->assertSee('role="status"', false);
+        $response->assertSee('aria-live="polite"', false);
+        $response->assertSeeInOrder(['Use a pinça do touchpad ou', 'data-map-zoom-key', '>Ctrl</kbd>', '+ rolagem para ampliar o mapa'], false);
+    }
+
+    /**
      * Valida que os filtros de busca e cidade sincronizam com presenceByCity no Mapa Municipal de Goiás (AC 6.3).
      */
     public function test_goias_map_synchronizes_presence_by_city_with_search_and_city_filters(): void
