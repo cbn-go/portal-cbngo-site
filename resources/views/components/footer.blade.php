@@ -72,7 +72,7 @@
                 </h2>
                 <ul class="space-y-2.5 text-sm">
                     <li>
-                        <a href="https://setebango.com.br" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-white transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-cbn-orange rounded">
+                        <a href="{{ config('cbngo.seteban.url') }}" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-white transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-cbn-orange rounded">
                             SETEBAN-GO
                         </a>
                     </li>
@@ -132,7 +132,7 @@
             <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
                 <a href="{{ route('quem-somos') }}" class="hover:text-white transition-colors">Institucional</a>
                 <span class="text-neutral-700" aria-hidden="true">·</span>
-                <a href="https://setebango.com.br" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">SETEBAN-GO</a>
+                <a href="{{ config('cbngo.seteban.url') }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">SETEBAN-GO</a>
                 <span class="text-neutral-700" aria-hidden="true">·</span>
                 <a href="{{ route('igrejas') }}" class="hover:text-white transition-colors">Igrejas Filiadas</a>
                 <span class="text-neutral-700" aria-hidden="true">·</span>

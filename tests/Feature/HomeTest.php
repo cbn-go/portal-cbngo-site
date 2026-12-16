@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Author;
 use App\Models\Church;
 use App\Models\News;
+use App\Models\SetebanUnidade;
 use App\Models\SocialProject;
 use App\Models\UrgentNotice;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -357,10 +358,46 @@ class HomeTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('SETEBAN-GO');
         $response->assertSee('Seminário Teológico');
-        $response->assertSee('Formação pastoral');
         $response->assertDontSee('Bacharelado');
         $response->assertSee('Assembleia Geral');
         $response->assertSee('Eventos Anuais');
+    }
+
+    /**
+     * Valida o card do SETEBAN-GO com o selo de fundação, o link novo e os núcleos do fallback sem cadastro (Issue #51, S.1 a S.3).
+     */
+    public function test_home_seteban_card_shows_history_link_and_fallback_cities(): void
+    {
+        $this->withoutVite();
+
+        $response = $this->get('/');
+
+        $response->assertSee('Desde 1982');
+        $response->assertSee('21 de agosto de 1982');
+        $response->assertSee('href="https://seteban.cbngo.org.br"', false);
+        $response->assertDontSee('setebango.com.br', false);
+        $response->assertSee('Goiânia · Anápolis · Rio Verde');
+        $response->assertSee('Matrículas abertas');
+    }
+
+    /**
+     * Valida que os núcleos vêm das unidades ativas do painel, uma cidade por vez, na ordem cadastrada (Issue #51, S.2).
+     */
+    public function test_home_seteban_card_lists_active_unit_cities_from_panel(): void
+    {
+        $this->withoutVite();
+
+        SetebanUnidade::factory()->create(['nome' => 'Sede', 'cidade' => 'Goiânia', 'ordem' => 1]);
+        SetebanUnidade::factory()->create(['nome' => 'Extensão Renovo', 'cidade' => 'Goiânia', 'ordem' => 2]);
+        SetebanUnidade::factory()->create(['nome' => 'Extensão Anápolis', 'cidade' => 'Anápolis', 'ordem' => 4]);
+        SetebanUnidade::factory()->create(['nome' => 'Extensão Trindade', 'cidade' => 'Trindade', 'ordem' => 3]);
+        SetebanUnidade::factory()->create(['nome' => 'Extensão Morrinhos', 'cidade' => 'Morrinhos', 'ordem' => 5, 'ativa' => false]);
+
+        $response = $this->get('/');
+
+        $response->assertSee('Goiânia · Trindade · Anápolis');
+        $response->assertDontSee('Morrinhos');
+        $response->assertDontSee('Goiânia · Anápolis · Rio Verde');
     }
 
     /**

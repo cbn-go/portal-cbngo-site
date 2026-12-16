@@ -357,37 +357,36 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <div class="bg-[#FAF9F7] border border-neutral-200 rounded-lg p-8 lg:p-10 flex flex-col justify-between hover:border-neutral-300 transition-all duration-200">
                 <div>
-                    <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="flex flex-wrap items-center gap-2 mb-4">
                         <span class="p-1.5 rounded bg-cbn-orange/10 text-cbn-orange-ink-dark">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                             </svg>
                         </span>
                         <span class="text-xs font-bold uppercase tracking-wider text-cbn-black">Formação que transforma vidas</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-cbn-orange-ink-dark bg-white border border-cbn-orange/30 px-2 py-0.5 rounded-full">Desde 1982</span>
                     </div>
                     <h3 class="font-brand-serif font-bold text-2xl lg:text-3xl text-cbn-black tracking-tight">
                         SETEBAN-GO
                     </h3>
                     <p class="text-neutral-700 text-sm lg:text-base mt-3 leading-relaxed">
-                        Seminário Teológico Batista Nacional, de formação pastoral: capacita líderes para servir pessoas, fortalecer famílias e gerar impacto social duradouro nas comunidades.
+                        Seminário Teológico Batista Nacional, fundado em 21 de agosto de 1982, no mesmo dia da CBN-GO. Forma pastores e líderes para servir pessoas, fortalecer famílias e gerar impacto nas comunidades.
                     </p>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200 text-xs font-medium text-neutral-800 rounded shadow-sm">
-                            <span class="w-1.5 h-1.5 rounded-full bg-cbn-orange" aria-hidden="true"></span>
-                            Formação pastoral
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200 text-xs font-medium text-neutral-800 rounded shadow-sm">
-                            <span class="w-1.5 h-1.5 rounded-full bg-cbn-orange-mid" aria-hidden="true"></span>
-                            Liderança e cuidado pastoral
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200 text-xs font-medium text-neutral-800 rounded shadow-sm">
-                            <span class="w-1.5 h-1.5 rounded-full bg-cbn-gold" aria-hidden="true"></span>
-                            Ação comunitária
-                        </span>
-                    </div>
+                    @if (! empty($setebanCities))
+                        <p class="mt-6 flex items-start gap-2 bg-white border border-neutral-200 rounded-lg px-4 py-3 text-sm shadow-sm">
+                            <svg class="w-4 h-4 mt-0.5 shrink-0 text-cbn-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>
+                                <span class="font-medium text-neutral-500">Núcleos:</span>
+                                <span class="font-semibold text-cbn-black">{{ implode(' · ', $setebanCities) }}</span>
+                            </span>
+                        </p>
+                    @endif
                 </div>
                 <div class="mt-8 pt-6 border-t border-neutral-200/70 flex items-center justify-between gap-4">
-                    <x-button variant="secondary" size="sm" href="https://setebango.com.br" target="_blank" rel="noopener noreferrer">
+                    <x-button variant="secondary" size="sm" href="{{ config('cbngo.seteban.url') }}" target="_blank" rel="noopener noreferrer">
                         Conheça o SETEBAN-GO
                     </x-button>
                     <span class="text-xs font-medium text-cbn-orange-ink-dark bg-cbn-orange/10 px-3 py-1 rounded-full hidden sm:inline">Matrículas abertas</span>

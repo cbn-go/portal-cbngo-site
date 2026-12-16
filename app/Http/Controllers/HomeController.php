@@ -7,6 +7,7 @@ use App\Models\Banner;
 use App\Models\News;
 use App\Models\SocialProject;
 use App\Models\UrgentNotice;
+use App\Support\SetebanCities;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -44,7 +45,9 @@ class HomeController extends Controller
 
         $projectStats = $featuredProjects->isNotEmpty() ? $this->projectStats() : null;
 
-        return view('home', compact('urgentNotice', 'banners', 'latestNews', 'latestArticles', 'featuredProjects', 'projectStats'));
+        $setebanCities = SetebanCities::load();
+
+        return view('home', compact('urgentNotice', 'banners', 'latestNews', 'latestArticles', 'featuredProjects', 'projectStats', 'setebanCities'));
     }
 
     /**
