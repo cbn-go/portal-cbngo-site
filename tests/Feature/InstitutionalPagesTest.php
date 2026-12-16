@@ -32,6 +32,45 @@ class InstitutionalPagesTest extends TestCase
     }
 
     /**
+     * Valida a história da CBN-GO com a linha do tempo em ordem, a data de fundação e a nota de fonte (Issue #50, H.1, H.2 e H.4).
+     */
+    public function test_about_page_renders_history_timeline_in_order_with_source(): void
+    {
+        $this->withoutVite();
+
+        $response = $this->get(route('quem-somos'));
+
+        $response->assertStatus(200);
+        $response->assertSee('aria-label="Linha do tempo da CBN-GO"', false);
+        $response->assertSeeInOrder(array_map(
+            fn (int $year) => '<time datetime="'.$year.'"',
+            [1967, 1982, 1985, 1997, 2002, 2003, 2007, 2012],
+        ), false);
+        $response->assertSee('21 de agosto de 1982');
+        $response->assertSee('IV Igreja Batista de Goiânia');
+        $response->assertSee('Em 2015');
+        $response->assertSee('South African Theological Seminary');
+        $response->assertDontSee('2.700 igrejas');
+    }
+
+    /**
+     * Valida que a linha do tempo é ordenada por ano mesmo com marcos fora de ordem na config (Issue #50, H.2 e H.3).
+     */
+    public function test_history_timeline_sorts_milestones_by_year(): void
+    {
+        $this->withoutVite();
+
+        config()->set('cbngo.history.timeline', [
+            ['year' => 2020, 'text' => 'Marco mais recente'],
+            ['year' => 1982, 'text' => 'Marco da fundação'],
+            ['year' => 2001, 'text' => 'Marco intermediário'],
+        ]);
+
+        $this->get(route('quem-somos'))
+            ->assertSeeInOrder(['Marco da fundação', 'Marco intermediário', 'Marco mais recente']);
+    }
+
+    /**
      * Valida que os documentos oficiais ativos são listados com link de consulta/download e inativos são omitidos (AC 7.1).
      */
     public function test_about_page_lists_active_documents_with_download_links(): void
