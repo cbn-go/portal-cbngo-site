@@ -35,9 +35,9 @@
     <section id="historia" class="scroll-mt-28 py-14 sm:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
             <div class="space-y-3">
-                <span class="text-xs uppercase font-bold tracking-wider text-cbn-orange-ink">Desde 1967</span>
+                <span class="text-xs uppercase font-bold tracking-wider text-cbn-orange-ink">Desde 1982</span>
                 <h2 class="font-brand-serif font-bold text-2xl sm:text-3xl text-cbn-black">Nossa história</h2>
-                <p class="text-sm text-neutral-500">A trajetória pioneira dos batistas nacionais e sua presença em Goiás.</p>
+                <p class="text-sm text-neutral-500">A trajetória da CBN-GO, das primeiras igrejas batistas nacionais em Goiás aos dias de hoje.</p>
             </div>
             <div class="lg:col-span-2">
                 @include('institucional.partials.historia')

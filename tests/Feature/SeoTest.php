@@ -180,6 +180,7 @@ class SeoTest extends TestCase
             $this->assertSame(url('/'), $organization['url']);
             $this->assertSame(config('cbngo.contact.email'), $organization['email']);
             $this->assertContains(config('cbngo.social.instagram'), $organization['sameAs']);
+            $this->assertSame('1982-08-21', $organization['foundingDate'] ?? null, "foundingDate ausente em {$route}");
         }
     }
 

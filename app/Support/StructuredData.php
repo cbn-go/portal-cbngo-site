@@ -28,6 +28,7 @@ class StructuredData
             'alternateName' => config('cbngo.organization.short_name'),
             'url' => url('/'),
             'logo' => asset('images/brand/cbn-go.png'),
+            'foundingDate' => config('cbngo.organization.founding_date'),
             'email' => $info->email(),
             'telephone' => $info->phone(),
             'address' => $info->postalAddress(),

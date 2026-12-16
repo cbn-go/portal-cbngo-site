@@ -56,6 +56,37 @@ return [
     'organization' => [
         'name' => 'Convenção Batista Nacional do Estado de Goiás',
         'short_name' => 'CBN Goiás',
+        'founding_date' => '1982-08-21',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | História da CBN-GO (Issue #50)
+    |--------------------------------------------------------------------------
+    |
+    | Marcos da linha do tempo de Quem Somos, baseados em SILVA (2017), que
+    | usa as atas da CBN-GO. Os marcos posteriores a 2017 são acrescentados
+    | aqui pela secretaria; a ordem na lista não importa, a página ordena
+    | por ano. Não publicar dados pessoais da tese.
+    |
+    */
+
+    'history' => [
+        'timeline' => [
+            ['year' => 1967, 'text' => 'Fundação da Convenção Batista Nacional, com a IV Igreja Batista de Goiânia entre as filiadas.'],
+            ['year' => 1982, 'text' => 'Fundação da CBN-GO e do SETEBAN-GO, em 21 de agosto.'],
+            ['year' => 1985, 'text' => 'Primeira turma formada pelo SETEBAN-GO.'],
+            ['year' => 1997, 'text' => 'Núcleo do SETEBAN em Anápolis.'],
+            ['year' => 2002, 'text' => 'Adoção da Missão Integral como eixo eclesiológico.'],
+            ['year' => 2003, 'text' => 'Núcleo do SETEBAN em Rio Verde.'],
+            ['year' => 2007, 'text' => 'Sede própria do seminário, na Av. Contorno, 82.'],
+            ['year' => 2012, 'text' => '30 anos da CBN-GO e do SETEBAN-GO.'],
+        ],
+
+        'source' => 'SILVA, Eder José de Melo. A formação de liderança urbana numa perspectiva missional e pastoral: estudo de caso do Seminário Teológico Batista Nacional, Goiânia, Goiás, Brasil. Tese (PhD em Teologia), South African Theological Seminary, Johannesburgo, 2017.',
+
+        // Link para o artigo sobre a tese (#52), quando publicado.
+        'source_url' => null,
     ],
 
     'seo' => [
