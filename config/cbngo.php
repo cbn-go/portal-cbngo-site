@@ -153,6 +153,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | SETEBAN-GO (Issue #51)
+    |--------------------------------------------------------------------------
+    |
+    | Site do seminário e núcleos do card da home. Os núcleos vêm das cidades
+    | das unidades ativas cadastradas no painel (tabela seteban_unidades); a
+    | lista abaixo só é usada se o cadastro estiver vazio ou indisponível.
+    |
+    */
+
+    'seteban' => [
+        'url' => 'https://seteban.cbngo.org.br',
+        'fallback_cities' => ['Goiânia', 'Anápolis', 'Rio Verde'],
+        'cache_ttl' => (int) env('SETEBAN_CACHE_TTL', 300),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Área das Igrejas / Painel Administrativo
     |--------------------------------------------------------------------------
     |
