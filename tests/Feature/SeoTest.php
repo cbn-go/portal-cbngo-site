@@ -429,7 +429,7 @@ class SeoTest extends TestCase
         $this->assertSame('2025-08-01', $project['foundingDate']);
         $this->assertSame('Luziânia', $project['areaServed']['name']);
         $this->assertSame('Igreja Batista Nacional Luz', $project['parentOrganization']['name']);
-        $this->assertSame(route('igrejas.show', $church->slug), $project['parentOrganization']['url']);
+        $this->assertSame($church->url(), $project['parentOrganization']['url']);
         $this->assertSame(url('/').'#organizacao', $project['parentOrganization']['memberOf']['@id']);
     }
 
@@ -535,12 +535,13 @@ class SeoTest extends TestCase
      */
     public function test_sitemap_lists_active_church_pages_only(): void
     {
-        $active = Church::factory()->create(['slug' => 'ibn-ativa', 'logo' => 'churches/logos/ativa.png']);
+        $active = Church::factory()->create(['slug' => 'ibn-ativa', 'city' => 'Rio Verde', 'logo' => 'churches/logos/ativa.png']);
         Church::factory()->create(['slug' => 'ibn-inativa', 'is_active' => false]);
 
         $response = $this->get('/sitemap.xml');
 
-        $response->assertSee('<loc>'.route('igrejas.show', 'ibn-ativa').'</loc>', false);
+        $response->assertSee('<loc>'.url('/igrejas/rio-verde/ibn-ativa').'</loc>', false);
+        $response->assertSee('<loc>'.url('/igrejas/rio-verde').'</loc>', false);
         $response->assertSee('<lastmod>'.$active->updated_at->toAtomString().'</lastmod>', false);
         $response->assertSee('<image:loc>https://midia.test/churches/logos/ativa.png</image:loc>', false);
         $response->assertDontSee('ibn-inativa', false);

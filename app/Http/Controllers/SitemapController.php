@@ -75,10 +75,14 @@ class SitemapController extends Controller
             $entries[] = ['loc' => route('estatuto.show'), 'lastmod' => $statute->updated_at?->toAtomString(), 'image' => null];
         }
 
-        Church::active()->orderBy('city')->orderBy('name')->get(['id', 'slug', 'logo', 'updated_at'])
+        Church::activeCities()->each(function (array $city) use (&$entries) {
+            $entries[] = ['loc' => route('igrejas.cidade', $city['slug']), 'lastmod' => null, 'image' => null];
+        });
+
+        Church::active()->orderBy('city')->orderBy('name')->get(['id', 'slug', 'city', 'logo', 'updated_at'])
             ->each(function (Church $church) use (&$entries) {
                 $entries[] = [
-                    'loc' => route('igrejas.show', $church->slug),
+                    'loc' => $church->url(),
                     'lastmod' => $church->updated_at?->toAtomString(),
                     'image' => $church->logo_url,
                 ];

@@ -26,7 +26,7 @@ class ChurchPageTest extends TestCase
     {
         $church = $this->church();
 
-        $response = $this->get('/igrejas/ibn-central-anapolis');
+        $response = $this->get('/igrejas/anapolis/ibn-central-anapolis');
         $html = (string) $response->getContent();
 
         $response->assertOk();
@@ -45,7 +45,8 @@ class ChurchPageTest extends TestCase
         $response->assertSee('(62) 99999-1234');
         $response->assertSee('href="mailto:contato@ibncentral.org.br"', false);
         $response->assertSee('href="https://instagram.com/ibncentral"', false);
-        $response->assertSee('href="'.e(route('igrejas', ['cidade' => 'Anápolis'])).'"', false);
+        $response->assertSee('href="'.url('/igrejas/anapolis').'"', false);
+        $response->assertSee('Ver outras igrejas em Anápolis');
     }
 
     /**
@@ -55,11 +56,11 @@ class ChurchPageTest extends TestCase
     {
         $this->church(['logo' => 'churches/logos/central.png']);
 
-        $response = $this->get('/igrejas/ibn-central-anapolis');
+        $response = $this->get('/igrejas/anapolis/ibn-central-anapolis');
 
-        $response->assertSee('<title>Igreja Batista Nacional Central em Anápolis — CBN Goiás</title>', false);
+        $response->assertSee('<title>Igreja Batista Nacional Central em Anápolis – Setor Central — CBN Goiás</title>', false);
         $response->assertSee('<meta name="description" content="Igreja Batista Nacional Central em Anápolis-GO. Rua Barão do Rio Branco, 120 – Sala 2, Setor Central. Cultos: Domingo 19h00, Quarta-feira 20h00.">', false);
-        $response->assertSee('<link rel="canonical" href="'.route('igrejas.show', 'ibn-central-anapolis').'">', false);
+        $response->assertSee('<link rel="canonical" href="'.url('/igrejas/anapolis/ibn-central-anapolis').'">', false);
         $response->assertSee('<meta property="og:image" content="https://midia.test/churches/logos/central-cover.webp">', false);
     }
 
@@ -70,9 +71,54 @@ class ChurchPageTest extends TestCase
     {
         $this->church(['name' => 'Igreja Batista Nacional de Anápolis', 'address' => null, 'number' => null, 'complement' => null, 'neighborhood' => null]);
 
-        $this->get('/igrejas/ibn-central-anapolis')
+        $this->get('/igrejas/anapolis/ibn-central-anapolis')
             ->assertSee('<title>Igreja Batista Nacional de Anápolis — CBN Goiás</title>', false)
             ->assertSee('<meta name="description" content="Igreja Batista Nacional de Anápolis, Anápolis-GO. Cultos: Domingo 19h00, Quarta-feira 20h00.">', false);
+    }
+
+    /**
+     * O bairro entra no título só quando está preenchido, não aparece no nome e o título cabe em 60 caracteres.
+     */
+    public function test_seo_title_adds_neighborhood_when_it_fits(): void
+    {
+        $church = Church::factory()->make(['name' => 'Igreja Batista da Paz', 'city' => 'Goiânia', 'neighborhood' => 'Setor Sul']);
+        $this->assertSame('Igreja Batista da Paz em Goiânia – Setor Sul', $church->getSeoTitle());
+
+        $church->neighborhood = null;
+        $this->assertSame('Igreja Batista da Paz em Goiânia', $church->getSeoTitle());
+
+        $church->name = 'Igreja Batista Nacional do Setor Sul';
+        $church->neighborhood = 'Setor Sul';
+        $this->assertSame('Igreja Batista Nacional do Setor Sul em Goiânia', $church->getSeoTitle());
+
+        $church->name = 'Primeira Igreja Batista Nacional Renovada';
+        $church->neighborhood = 'Residencial Jardim das Hortênsias';
+        $this->assertSame('Primeira Igreja Batista Nacional Renovada em Goiânia', $church->getSeoTitle());
+    }
+
+    /**
+     * O endereço antigo (/igrejas/{slug}) e uma cidade errada na URL redirecionam com 301 para a URL canônica.
+     */
+    public function test_old_and_wrong_city_urls_redirect_permanently(): void
+    {
+        $this->church();
+
+        $this->get('/igrejas/ibn-central-anapolis')
+            ->assertStatus(301)
+            ->assertRedirect(url('/igrejas/anapolis/ibn-central-anapolis'));
+
+        $this->get('/igrejas/goiania/ibn-central-anapolis')
+            ->assertStatus(301)
+            ->assertRedirect(url('/igrejas/anapolis/ibn-central-anapolis'));
+    }
+
+    /**
+     * Church::url() monta a URL com o slug da cidade; sem cidade, usa "goias".
+     */
+    public function test_church_url_uses_city_slug(): void
+    {
+        $this->assertSame(url('/igrejas/sao-luis-de-montes-belos/ibn-sl'), Church::factory()->make(['slug' => 'ibn-sl', 'city' => 'São Luís de Montes Belos'])->url());
+        $this->assertSame(url('/igrejas/goias/ibn-sem-cidade'), Church::factory()->make(['slug' => 'ibn-sem-cidade', 'city' => ''])->url());
     }
 
     /**
@@ -82,7 +128,9 @@ class ChurchPageTest extends TestCase
     {
         $this->church(['is_active' => false]);
 
+        $this->get('/igrejas/anapolis/ibn-central-anapolis')->assertNotFound();
         $this->get('/igrejas/ibn-central-anapolis')->assertNotFound();
+        $this->get('/igrejas/anapolis/nao-existe')->assertNotFound();
         $this->get('/igrejas/nao-existe')->assertNotFound();
     }
 
@@ -93,12 +141,12 @@ class ChurchPageTest extends TestCase
     {
         $this->church();
 
-        $data = $this->structuredData((string) $this->get('/igrejas/ibn-central-anapolis')->getContent());
+        $data = $this->structuredData((string) $this->get('/igrejas/anapolis/ibn-central-anapolis')->getContent());
         $church = collect($data)->firstWhere('@type', 'Church');
 
         $this->assertNotNull($church);
         $this->assertSame('Igreja Batista Nacional Central', $church['name']);
-        $this->assertSame(route('igrejas.show', 'ibn-central-anapolis'), $church['url']);
+        $this->assertSame(url('/igrejas/anapolis/ibn-central-anapolis'), $church['url']);
         $this->assertSame([
             '@type' => 'PostalAddress',
             'streetAddress' => 'Rua Barão do Rio Branco, 120 – Sala 2 - Setor Central',
@@ -130,7 +178,7 @@ class ChurchPageTest extends TestCase
             'social_links' => ['instagram' => 'javascript:alert(1)'],
         ]);
 
-        $response = $this->get('/igrejas/ibn-central-anapolis');
+        $response = $this->get('/igrejas/anapolis/ibn-central-anapolis');
         $church = collect($this->structuredData((string) $response->getContent()))->firstWhere('@type', 'Church');
 
         $this->assertArrayNotHasKey('geo', $church);
@@ -155,7 +203,7 @@ class ChurchPageTest extends TestCase
         News::factory()->forChurch($church)->draft()->create(['title' => 'Notícia em Rascunho']);
         News::factory()->forChurch($other)->create(['title' => 'Notícia de Outra Igreja', 'published_at' => now()->subDay()]);
 
-        $response = $this->get('/igrejas/ibn-central-anapolis');
+        $response = $this->get('/igrejas/anapolis/ibn-central-anapolis');
 
         $response->assertSee('Sopão da Central');
         $response->assertSee('Central celebra 30 anos');
@@ -172,7 +220,7 @@ class ChurchPageTest extends TestCase
     {
         $this->church();
 
-        $this->get('/igrejas/ibn-central-anapolis')
+        $this->get('/igrejas/anapolis/ibn-central-anapolis')
             ->assertOk()
             ->assertDontSee('Projetos sociais desta igreja')
             ->assertDontSee('Notícias desta igreja');

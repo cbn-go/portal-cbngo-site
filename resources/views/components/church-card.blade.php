@@ -48,7 +48,7 @@
                 </div>
 
                 <h3 class="font-brand-serif font-bold text-xl text-cbn-black leading-snug">
-                    <a href="{{ route('igrejas.show', $church->slug) }}" class="hover:text-cbn-orange-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cbn-orange rounded">
+                    <a href="{{ $church->url() }}" class="hover:text-cbn-orange-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cbn-orange rounded">
                         {{ $church->name }}
                     </a>
                 </h3>
@@ -182,7 +182,7 @@
         @endif
     </div>
     <a
-        href="{{ route('igrejas.show', $church->slug) }}"
+        href="{{ $church->url() }}"
         class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-cbn-orange-ink hover:text-cbn-orange-mid transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cbn-orange rounded self-start"
     >
         Ver página da igreja <span aria-hidden="true">&rarr;</span>

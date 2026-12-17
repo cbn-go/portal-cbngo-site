@@ -228,7 +228,7 @@ class SocialProject extends Model
     protected function churchDirectoryUrl(): Attribute
     {
         return Attribute::get(fn (): ?string => $this->church
-            ? route('igrejas.show', $this->church->slug)
+            ? $this->church->url()
             : null);
     }
 
