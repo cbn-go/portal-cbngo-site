@@ -73,7 +73,7 @@ class StructuredData
             '@context' => 'https://schema.org',
             '@type' => 'Church',
             'name' => $church->name,
-            'url' => route('igrejas.show', $church->slug),
+            'url' => $church->url(),
             'image' => $church->logo_url,
             'address' => array_filter([
                 '@type' => 'PostalAddress',
@@ -142,6 +142,34 @@ class StructuredData
                 'url' => route('autores.show', $author->slug),
             ] : self::publisherReference(),
             'publisher' => self::publisherReference(),
+        ];
+    }
+
+    /**
+     * Lista das igrejas de uma cidade como ItemList, para a página "item + localidade".
+     *
+     * @param  iterable<int, Church>  $churches
+     * @return array<string, mixed>
+     */
+    public static function churchList(string $name, string $url, iterable $churches): array
+    {
+        $items = [];
+        foreach ($churches as $church) {
+            $items[] = [
+                '@type' => 'ListItem',
+                'position' => count($items) + 1,
+                'url' => $church->url(),
+                'name' => $church->name,
+            ];
+        }
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'ItemList',
+            'name' => $name,
+            'url' => $url,
+            'numberOfItems' => count($items),
+            'itemListElement' => $items,
         ];
     }
 

@@ -166,5 +166,27 @@
             </div>
         @endif
     </section>
+
+    {{-- Páginas "item + localidade" de cada cidade (SEO local) --}}
+    @if ($cityPages->isNotEmpty())
+        <section class="border-t border-neutral-200/80 bg-white py-10 sm:py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+                <h2 class="font-brand-serif font-bold text-xl text-cbn-black">Igrejas por cidade</h2>
+                <ul class="mt-5 flex flex-wrap gap-2 text-sm">
+                    @foreach ($cityPages as $cityPage)
+                        <li>
+                            <a
+                                href="{{ route('igrejas.cidade', $cityPage['slug']) }}"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-3.5 py-1.5 text-neutral-700 hover:border-cbn-orange hover:text-cbn-orange-ink transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cbn-orange"
+                            >
+                                {{ $cityPage['name'] }}
+                                <span class="text-xs text-neutral-500">({{ $cityPage['total'] }})</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+    @endif
 </div>
 @endsection

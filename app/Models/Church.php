@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Igreja filiada gerida no painel administrativo (tabela `churches` do banco compartilhado).
@@ -198,11 +200,78 @@ class Church extends Model
     }
 
     /**
-     * Título da página: "{nome} em {cidade}", ou só o nome quando ele já traz a cidade.
+     * Tamanho máximo do título (sem a marca) para acrescentar o bairro.
+     */
+    private const SEO_TITLE_MAX = 60;
+
+    /**
+     * Título da página no padrão "item + localidade": "{nome} em {cidade} – {bairro}".
+     *
+     * A cidade só entra quando o nome não a traz; o bairro, quando está preenchido, não aparece no nome
+     * e o título continua com até 60 caracteres.
      */
     public function getSeoTitle(): string
     {
-        return $this->nameHasCity() ? $this->name : $this->name.' em '.trim($this->city);
+        $title = $this->nameHasCity() ? $this->name : $this->name.' em '.trim($this->city);
+        $neighborhood = trim((string) $this->neighborhood);
+
+        if ($neighborhood === '' || str_contains(mb_strtolower($this->name), mb_strtolower($neighborhood))) {
+            return $title;
+        }
+
+        $withNeighborhood = $title.' – '.$neighborhood;
+
+        return mb_strlen($withNeighborhood) <= self::SEO_TITLE_MAX ? $withNeighborhood : $title;
+    }
+
+    /**
+     * Slug da cidade usado na URL (/igrejas/{cidade}/{slug}); "goias" quando a cidade está vazia.
+     */
+    public function citySlug(): string
+    {
+        return self::slugForCity((string) $this->city);
+    }
+
+    /**
+     * URL pública da igreja, com a cidade no caminho.
+     */
+    public function url(): string
+    {
+        return route('igrejas.show', ['cidade' => $this->citySlug(), 'slug' => $this->slug]);
+    }
+
+    /**
+     * Slug de uma cidade ("São Luís de Montes Belos" → "sao-luis-de-montes-belos").
+     */
+    public static function slugForCity(string $city): string
+    {
+        $slug = Str::slug(trim($city));
+
+        return $slug !== '' ? $slug : 'goias';
+    }
+
+    /**
+     * Cidades com igreja ativa, em ordem alfabética: slug, nome e total de igrejas.
+     *
+     * @return Collection<int, array{slug: string, name: string, total: int}>
+     */
+    public static function activeCities(): Collection
+    {
+        return self::active()
+            ->whereNotNull('city')
+            ->where('city', '!=', '')
+            ->pluck('city')
+            ->map(fn (string $city): string => trim($city))
+            ->filter(fn (string $city): bool => $city !== '')
+            ->groupBy(fn (string $city): string => self::slugForCity($city))
+            ->map(fn (Collection $names, string $slug): array => [
+                'slug' => $slug,
+                'name' => (string) $names->countBy()->sortDesc()->keys()->first(),
+                'total' => $names->count(),
+            ])
+            ->sortBy('name', SORT_LOCALE_STRING)
+            ->values()
+            ->toBase();
     }
 
     /**

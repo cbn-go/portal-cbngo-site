@@ -314,11 +314,11 @@ class ChurchDirectoryTest extends TestCase
     {
         $this->withoutVite();
 
-        Church::factory()->create(['name' => 'Igreja Batista Nacional Esperança', 'slug' => 'ibn-esperanca']);
+        Church::factory()->create(['name' => 'Igreja Batista Nacional Esperança', 'slug' => 'ibn-esperanca', 'city' => 'Goiânia']);
 
         $html = (string) $this->get(route('igrejas'))->getContent();
 
-        $this->assertMatchesRegularExpression('#<a[^>]*href="'.preg_quote(route('igrejas.show', 'ibn-esperanca'), '#').'"[^>]*>\s*Igreja Batista Nacional Esperança\s*</a>#', $html);
+        $this->assertMatchesRegularExpression('#<a[^>]*href="'.preg_quote(url('/igrejas/goiania/ibn-esperanca'), '#').'"[^>]*>\s*Igreja Batista Nacional Esperança\s*</a>#', $html);
         $this->assertStringContainsString('id="igreja-ibn-esperanca"', $html);
         $this->assertStringContainsString('Ver página da igreja', $html);
     }

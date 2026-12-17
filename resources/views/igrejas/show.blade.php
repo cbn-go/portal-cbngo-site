@@ -9,7 +9,7 @@
     <script type="application/ld+json">{!! \App\Support\StructuredData::toJson(\App\Support\StructuredData::breadcrumbs([
         ['name' => 'Início', 'url' => route('home')],
         ['name' => 'Igrejas', 'url' => route('igrejas')],
-        ['name' => $church->name, 'url' => route('igrejas.show', $church->slug)],
+        ['name' => $church->name, 'url' => $church->url()],
     ])) !!}</script>
 @endpush
 
@@ -178,7 +178,7 @@
                 @endif
 
                 <a
-                    href="{{ route('igrejas', ['cidade' => $church->city]) }}"
+                    href="{{ route('igrejas.cidade', $church->citySlug()) }}"
                     class="inline-flex items-center gap-2 text-sm font-semibold text-cbn-orange-ink hover:text-cbn-orange-mid transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cbn-orange rounded"
                 >
                     Ver outras igrejas em {{ $church->city }} &rarr;
