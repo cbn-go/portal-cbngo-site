@@ -95,6 +95,8 @@ return [
         'default_image' => 'images/brand/cbn-go-share.png',
         'default_image_width' => 1200,
         'default_image_height' => 630,
+        // Verificação de propriedade no Google Search Console (código público, exibido só na home). Não remover: o Google confere de novo periodicamente.
+        'google_site_verification' => '1Uecv7vRvnZF4vxiORTtIReEKy0R2qSlv_dmbpRlCq4',
     ],
 
     /*

@@ -20,6 +20,9 @@
 <meta name="description" content="{{ $metaDescription }}">
 <meta name="robots" content="{{ $robots !== '' ? $robots : 'index, follow' }}">
 <link rel="canonical" href="{{ $canonical }}">
+@if (request()->routeIs('home') && filled(config('cbngo.seo.google_site_verification')))
+<meta name="google-site-verification" content="{{ config('cbngo.seo.google_site_verification') }}">
+@endif
 
 {{-- OpenGraph --}}
 <meta property="og:site_name" content="{{ config('cbngo.organization.short_name') }}">
