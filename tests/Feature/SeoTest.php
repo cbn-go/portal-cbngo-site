@@ -41,6 +41,19 @@ class SeoTest extends TestCase
     }
 
     /**
+     * Valida a metatag de verificação do Google Search Console no <head> da home, e só nela.
+     */
+    public function test_home_head_renders_google_site_verification(): void
+    {
+        $this->withoutVite();
+
+        $head = strstr((string) $this->get(route('home'))->getContent(), '</head>', true);
+
+        $this->assertStringContainsString('<meta name="google-site-verification" content="1Uecv7vRvnZF4vxiORTtIReEKy0R2qSlv_dmbpRlCq4">', (string) $head);
+        $this->get(route('quem-somos'))->assertDontSee('google-site-verification', false);
+    }
+
+    /**
      * Valida as metatags dinâmicas de uma notícia publicada: título, descrição, OpenGraph e Twitter Cards (AC 8.1).
      */
     public function test_news_page_renders_dynamic_meta_and_open_graph_tags(): void
